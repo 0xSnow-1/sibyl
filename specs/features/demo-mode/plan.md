@@ -55,9 +55,9 @@ Use this list as your progress scratch pad. Do not clear it.
    - [x] On an unknown name, print the valid names and exit with a non-zero code.
 
 4. Pytest smoke test
-   - [ ] Add pytest to the dev dependencies with `uv add --dev pytest`.
-   - [ ] Add `tests/conftest.py` that sets dummy environment values so imports work without real secrets.
-   - [ ] Add `tests/test_demo.py` that uses a fake Gmail adapter, a fake `decide`, and a fake database.
-   - [ ] Assert that `process(..., persist=False)` returns `processed` with a decision.
-   - [ ] Assert that `upsert_ticket`, `save_message`, and `update_ticket` are never called.
-   - [ ] Assert that the fake `send_reply` recorded one reply and that no real send happened.
+   - [x] Add pytest to the dev dependencies with `uv add --dev pytest`.
+   - [x] Add `tests/conftest.py` that sets dummy environment values so imports work without real secrets.
+   - [x] Add `tests/test_demo.py` that uses a fake Gmail adapter, a fake `decide`, and a fake database.
+   - [x] Assert that `process(..., persist=False)` returns `processed` with a decision.
+   - [x] Assert that `upsert_ticket`, `save_message`, and `update_ticket` are never called.
+   - [x] Assert that the fake `send_reply` recorded one reply and that no real send happened.
