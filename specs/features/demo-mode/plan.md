@@ -41,10 +41,10 @@ Use this list as your progress scratch pad. Do not clear it.
    - [x] Keep the `email` strings and the eval behavior in `evals/golden_emails.py` unchanged.
 
 2. Ephemeral pipeline path (risky: touches the database write path)
-   - [ ] Add a `persist: bool = True` parameter to `app.pipeline.process`.
-   - [ ] When `persist` is False, skip every database write: `upsert_ticket`, `save_message` for the inbound message, `save_message` for the outbound message, and `update_ticket`.
-   - [ ] Keep the `gmail.add_label` and `gmail.send_reply` calls. The fake adapter makes them safe.
-   - [ ] Keep the real `handle_message` path on `persist=True`, with the same behavior as today.
+   - [x] Add a `persist: bool = True` parameter to `app.pipeline.process`.
+   - [x] When `persist` is False, skip every database write: `upsert_ticket`, `save_message` for the inbound message, `save_message` for the outbound message, and `update_ticket`.
+   - [x] Keep the `gmail.add_label` and `gmail.send_reply` calls. The fake adapter makes them safe.
+   - [x] Keep the real `handle_message` path on `persist=True`, with the same behavior as today.
    - [ ] Stop for review before the next group.
 
 3. Demo CLI
