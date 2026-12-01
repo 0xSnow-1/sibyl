@@ -35,7 +35,7 @@ def handle_message(gmail: Gmail, message_id: str) -> None:
         raise
 
 
-def process(gmail: Gmail, message_id: str) -> tuple[str, dict]:
+def process(gmail: Gmail, message_id: str, persist: bool = True) -> tuple[str, dict]:
     message = gmail.get_message(message_id)
     headers = get_headers(message)
 
@@ -44,8 +44,10 @@ def process(gmail: Gmail, message_id: str) -> tuple[str, dict]:
         return "skipped", {"reason": reason}
 
     sender = parseaddr(headers.get("from", ""))[1]
-    ticket_id = db.upsert_ticket(message["threadId"], sender, headers.get("subject", ""))
-    db.save_message(ticket_id, message_id, "in", sender, get_body(message))
+    ticket_id = None
+    if persist:
+        ticket_id = db.upsert_ticket(message["threadId"], sender, headers.get("subject", ""))
+        db.save_message(ticket_id, message_id, "in", sender, get_body(message))
 
     thread = gmail.get_thread(message["threadId"])
     if gmail.is_escalated(thread):
@@ -55,10 +57,12 @@ def process(gmail: Gmail, message_id: str) -> tuple[str, dict]:
     decision = decide(format_thread(thread, gmail.address), has_attachments(message))
 
     sent = gmail.send_reply(message, decision.reply)
-    db.save_message(ticket_id, sent["id"], "out", gmail.address, decision.reply)
+    if persist:
+        db.save_message(ticket_id, sent["id"], "out", gmail.address, decision.reply)
     if decision.action == "escalate":
         gmail.add_label(message_id, ESCALATED_LABEL)
-        db.update_ticket(ticket_id, "escalated", decision.section, decision.proposed_action)
-    else:
+        if persist:
+            db.update_ticket(ticket_id, "escalated", decision.section, decision.proposed_action)
+    elif persist:
         db.update_ticket(ticket_id, "answered", decision.section)
     return "processed", decision.model_dump()
