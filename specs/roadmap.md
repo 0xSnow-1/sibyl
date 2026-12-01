@@ -9,7 +9,7 @@ The user chose this order to get a recruiter-facing result early.
 
 ## Phase 1: Demo readiness
 
-- [ ] 1.1 Add demo mode with a fake Gmail adapter.
+- [x] 1.1 Add demo mode with a fake Gmail adapter.
   Process one golden email end to end and return the decision and the reply, with no send.
 - [ ] 1.2 Add a public `/demo` page.
   A visitor picks a sample email, clicks process, and sees the decision and the reply.
