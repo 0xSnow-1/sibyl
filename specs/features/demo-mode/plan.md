@@ -48,11 +48,11 @@ Use this list as your progress scratch pad. Do not clear it.
    - [ ] Stop for review before the next group.
 
 3. Demo CLI
-   - [ ] Add `scripts/demo.py`, runnable with `uv run python -m scripts.demo <name>`.
-   - [ ] Accept a positional name or `--name`, defaulting to `board-size-90kg`.
-   - [ ] Run `process(FakeGmail(...), message_id, persist=False)`.
-   - [ ] Print JSON with the status and the decision: action, section, reply, reason, and proposed_action.
-   - [ ] On an unknown name, print the valid names and exit with a non-zero code.
+   - [x] Add `scripts/demo.py`, runnable with `uv run python -m scripts.demo <name>`.
+   - [x] Accept a positional name or `--name`, defaulting to `board-size-90kg`.
+   - [x] Run `process(FakeGmail(...), message_id, persist=False)`.
+   - [x] Print JSON with the status and the decision: action, section, reply, reason, and proposed_action.
+   - [x] On an unknown name, print the valid names and exit with a non-zero code.
 
 4. Pytest smoke test
    - [ ] Add pytest to the dev dependencies with `uv add --dev pytest`.
