@@ -34,11 +34,11 @@ Leave unfinished tasks as `- [ ]`.
 Use this list as your progress scratch pad. Do not clear it.
 
 1. Fake Gmail adapter and golden fixture builder
-   - [ ] Add `app/demo.py` with a `FakeGmail` class that implements the methods the pipeline uses: `address`, `get_message`, `get_thread`, `add_label`, `is_escalated`, and `send_reply`.
-   - [ ] Make `send_reply` record the reply and return a fake send result, with no network call and no Gmail client import.
-   - [ ] Build a Gmail-shaped message and thread dict from a golden entry: sender, subject, body, message-id, references, threadId, labelIds, and payload.
-   - [ ] Add a helper that selects one golden case by name, with a default reply case.
-   - [ ] Keep the `email` strings and the eval behavior in `evals/golden_emails.py` unchanged.
+   - [x] Add `app/demo.py` with a `FakeGmail` class that implements the methods the pipeline uses: `address`, `get_message`, `get_thread`, `add_label`, `is_escalated`, and `send_reply`.
+   - [x] Make `send_reply` record the reply and return a fake send result, with no network call and no Gmail client import.
+   - [x] Build a Gmail-shaped message and thread dict from a golden entry: sender, subject, body, message-id, references, threadId, labelIds, and payload.
+   - [x] Add a helper that selects one golden case by name, with a default reply case.
+   - [x] Keep the `email` strings and the eval behavior in `evals/golden_emails.py` unchanged.
 
 2. Ephemeral pipeline path (risky: touches the database write path)
    - [ ] Add a `persist: bool = True` parameter to `app.pipeline.process`.
